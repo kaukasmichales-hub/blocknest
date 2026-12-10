@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BlockNest</title>
-<meta name="claude:search" content="Ελληνικό site για δωρεάν Minecraft servers, σαν πάνελ φιλοξενίας: δημιουργείς server, διαλέγεις έκδοση και λογισμικό, πατάς Start και περιμένεις στην ουρά. Έχει κονσόλα, παίκτες, ρυθμίσεις, plugins/mods και backups. Pixel τοπίο με γρασίδι και ουρανό, πράσινο κουμπί εκκίνησης. Παρόμοιο με πάνελ hosting όπως το Aternos, σε demo λειτουργία.">
+<meta name="claude:search" content="Ελληνικό site για δωρεάν Minecraft servers, σαν πάνελ φιλοξενίας: δημιουργείς server, διαλέγεις έκδοση και λογισμικό, πατάς Start και περιμένεις στην ουρά. Έχει κονσόλα, παίκτες, ρυθμίσεις, plugins/mods από το Modrinth, render distance και backups. Pixel τοπίο με γρασίδι και ουρανό, πράσινο κουμπί εκκίνησης. Παρόμοιο με πάνελ hosting όπως το Aternos, σε demo λειτουργία.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: φιλικό, παιχνιδιάρικο, καθαρό σαν πραγματικό πάνελ hosting
    IDEA: ένα μπλοκ γης Minecraft που γίνεται το σπίτι του server σου
    PICTURE: pixel τοπίο (γρασίδι, χώμα, πέτρα, δέντρο, ήλιος) στην αρχική
-   COLOUR and TYPE: ουρανός, πράσινο γρασιδιού, καφέ χώματος, κόκκινο για stop. Silkscreen + Rubik
+   COLOUR and TYPE: ουρανός, πράσινο γρασιδιού, καφέ χώματος, κόκκινο για stop. Press Start 2P (έχει ελληνικά) + Rubik
    LAYOUT: κεφαλίδα, μεγάλη σκηνή, μετά πάνελ με πλαϊνό μενού και κάρτα κατάστασης */
 :root{color-scheme:light dark;--bg:light-dark(#eaf5ff,#0f1720);--card:light-dark(#fff,#18232f);--ink:light-dark(#14202b,#e8f0f7);--mut:light-dark(#5b6b7a,#97a8b8);--line:light-dark(#d5e3ef,#2a3846);--grass:#4caf3f;--grassd:#2f7d27;--dirt:#8b5a2b;--sky:light-dark(#7ec8ff,#1d3b5c);--red:#d9443a;--amber:#e8a21b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.px{font-family:Silkscreen,monospace;font-weight:700;line-height:1.1;margin:0}
+h1,h2,h3,.px{font-family:'Press Start 2P',monospace;font-weight:400;line-height:1.35;margin:0}
+h2{font-size:clamp(16px,2.2vw,22px)}h3{font-size:14px}
 button,input,select{font:inherit;font-size:16px}
 .btn{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--grass);color:#fff;font-weight:700;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 .btn:hover{filter:brightness(1.08)}.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -29,7 +30,7 @@ input,select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-
 <body>
 <style>
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font-size:16px;text-decoration:none;color:var(--ink)}
 header nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
 header nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px}header nav a:hover{background:var(--bg)}
 </style>
@@ -40,10 +41,10 @@ header nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radi
 <main id="app"></main>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center;padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:auto}
-.hero h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}.hero p{color:var(--mut);font-size:17px;max-width:46ch}
+.hero h1{font-size:clamp(22px,3.4vw,36px);text-wrap:balance}.hero p{color:var(--mut);font-size:17px;max-width:46ch}
 .scene{border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--sky);box-shadow:0 20px 40px rgba(0,0,0,.18)}.scene svg{display:block;width:100%;height:100%}
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1240px;margin:auto;padding:0 max(5vw,16px) 56px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}.feat h3{font-size:16px;margin-bottom:8px}.feat p{margin:0;color:var(--mut)}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}.feat h3{font-size:13px;margin-bottom:10px}.feat p{margin:0;color:var(--mut)}
 .cloud{animation:drift 40s linear infinite}@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
 .wrap{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
@@ -59,13 +60,16 @@ header nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radi
 <style>
 .status{display:grid;gap:18px;justify-items:center;text-align:center;padding:34px 22px}
 .addr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:20px;font-weight:700}
-.big{font-size:clamp(28px,4vw,40px)}
-.startb{min-width:220px;min-height:64px;font-size:22px;font-family:Silkscreen,monospace}
+#st{display:grid;gap:18px;justify-items:center;width:100%}.big{font-size:clamp(20px,3vw,28px);display:flex;align-items:center;gap:12px}.big .dot{width:16px;height:16px;margin:0}
+.startb{min-width:220px;min-height:64px;font-size:18px;font-family:'Press Start 2P',monospace;font-weight:400}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%}.meta div{background:var(--bg);border-radius:8px;padding:12px}.meta b{display:block;font-size:20px}
 .bar{height:12px;width:100%;max-width:420px;background:var(--bg);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amber);transition:width .8s}
 .con{background:#0c1116;color:#cfe3cf;font:14px/1.5 ui-monospace,Consolas,monospace;border-radius:8px;padding:14px;height:380px;overflow-y:auto;white-space:pre-wrap}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>input{flex:1}
-.list{display:grid;gap:8px;margin-top:14px}.item{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;background:var(--bg);border-radius:8px}
+.list{display:grid;gap:8px;margin-top:14px}.cf{display:flex;align-items:center;justify-content:center;margin-top:12px;text-decoration:none;background:#f16436}.src{font-size:12px;margin-left:8px;padding:2px 6px;border-radius:4px;background:#1bd96a;color:#0b2b17;font-weight:700}
+.mi{display:flex;gap:12px;align-items:center}.mi img,.ph{width:40px;height:40px;border-radius:8px;flex:none;background:var(--line)}
+.rng{display:flex;align-items:center;gap:12px}.rng input{flex:1;border:0;padding:0;accent-color:var(--grass);min-height:44px}.rng b{min-width:2ch;text-align:right}
+.item{flex-wrap:wrap;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;background:var(--bg);border-radius:8px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 label{display:grid;gap:6px;font-weight:500}
 .tog{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg);border-radius:8px}.tog input{width:22px;min-height:22px;height:22px}
@@ -79,13 +83,41 @@ footer{text-align:center;padding:28px 16px;color:var(--mut);font-size:13px;borde
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VERS=['1.21.11','1.21.4','1.20.6','1.20.1','1.19.4','1.18.2','1.16.5','1.12.2','1.8.9'];
+let VERS=['26.3','26.2','26.1.2','26.1.1','26.1','1.21.11','1.21.10','1.21.9','1.21.8','1.21.7','1.21.6','1.21.5','1.21.4','1.21.3','1.21.2','1.21.1','1.21','1.20.6','1.20.5','1.20.4','1.20.3','1.20.2','1.20.1','1.20','1.19.4','1.19.3','1.19.2','1.19.1','1.19','1.18.2','1.18.1','1.18','1.17.1','1.17','1.16.5','1.16.4','1.16.3','1.16.2','1.16.1','1.16','1.15.2','1.15.1','1.15','1.14.4','1.14.3','1.14.2','1.14.1','1.14','1.13.2','1.13.1','1.13','1.12.2','1.12.1','1.12','1.11.2','1.11.1','1.11','1.10.2','1.10.1','1.10','1.9.4','1.9.3','1.9.2','1.9.1','1.9','1.8.9','1.8.8','1.8.7','1.8.6','1.8.5','1.8.4','1.8.3','1.8.2','1.8.1','1.8','1.7.10','1.7.9','1.7.8','1.7.7','1.7.6','1.7.5','1.7.4','1.7.3','1.7.2','1.6.4','1.6.2','1.6.1','1.5.2','1.5.1','1.4.7','1.4.6','1.4.5','1.4.4','1.4.2','1.3.2','1.3.1','1.2.5','1.2.4','1.2.3','1.2.2','1.2.1','1.1','1.0'],SNAP=[];
+try{fetch('https://api.modrinth.com/v2/tag/game_version').then(x=>x.json()).then(a=>{const rel=a.filter(v=>v.version_type==='release').map(v=>v.version);if(rel.length>50)VERS=rel;SNAP=a.filter(v=>v.version_type==='snapshot').slice(0,40).map(v=>v.version)}).catch(()=>{})}catch(e){}
+const grp=v=>{const p=v.split('.');return p[0]==='1'?p[0]+'.'+p[1]:p[0]};
+const opts=(list,cur)=>{const g=[];list.forEach(v=>{const k=grp(v);let o=g.find(x=>x[0]===k);if(!o)g.push(o=[k,[]]);o[1].push(v)});return g.map(o=>`<optgroup label="${esc(o[0])}.x">${o[1].map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join('')}</optgroup>`).join('')};
 const SOFT={Vanilla:'Το κανονικό Minecraft',Paper:'Γρήγορο, με plugins',Fabric:'Ελαφρύ, με mods',Forge:'Μεγάλα modpacks'};
 const CAT={plugin:[['EssentialsX','Βασικές εντολές: /home, /spawn, /tpa'],['LuckPerms','Δικαιώματα και ranks'],['WorldEdit','Γρήγορο χτίσιμο'],['CoreProtect','Βλέπεις ποιος έσπασε τι'],['Geyser','Μπαίνουν και παίκτες Bedrock'],['ViaVersion','Μπαίνουν και άλλες εκδόσεις']],mod:[['Fabric API','Απαραίτητο για τα περισσότερα mods'],['Lithium','Πιο γρήγορος server'],['Simple Voice Chat','Φωνή μέσα στο παιχνίδι'],['Terralith','Νέα, όμορφα biomes'],['Waystones','Τηλεμεταφορά με πέτρες'],['Farmer\'s Delight','Μαγείρεμα και φάρμες']]};
-const DEF=()=>({difficulty:'normal',gamemode:'survival',maxp:20,pvp:true,cracked:false,whitelist:false,cmdblocks:false,hardcore:false,motd:'Ένας BlockNest server'});
+const PICKS=[
+['fabric-api','Fabric API','Απαραίτητο για σχεδόν όλα τα Fabric mods','Βασικά','F'],
+['lithium','Lithium','Πιο γρήγορος server χωρίς να αλλάζει το παιχνίδι','Απόδοση','F'],
+['ferrite-core','FerriteCore','Λιγότερη μνήμη RAM','Απόδοση','FG'],
+['c2me-fabric','C2ME','Πιο γρήγορη φόρτωση chunks','Απόδοση','F'],
+['krypton','Krypton','Πιο ελαφρύ δίκτυο, λιγότερο lag','Απόδοση','F'],
+['terralith','Terralith','Πάνω από 90 νέα, όμορφα biomes','Κόσμος και survival','FG'],
+['waystones','Waystones','Τηλεμεταφορά με πέτρες ανάμεσα σε μέρη','Κόσμος και survival','FG'],
+['create','Create','Μηχανές, τρένα και αυτοματισμοί','Κόσμος και survival','G'],
+['farmers-delight','Farmer\'s Delight','Μαγείρεμα, φάρμες και νέα φαγητά','Κόσμος και survival','G'],
+['jei','Just Enough Items','Βλέπεις τις συνταγές όλων των αντικειμένων','Κόσμος και survival','FG'],
+['appleskin','AppleSkin','Δείχνει πόσο σε χορταίνει κάθε φαγητό','Κόσμος και survival','FG'],
+['simple-voice-chat','Simple Voice Chat','Μιλάς με τους φίλους σου μέσα στο παιχνίδι','Παρέα','FGP'],
+['geyser','Geyser','Μπαίνουν και παίκτες από κινητό και κονσόλα (Bedrock)','Παρέα','FP'],
+['viaversion','ViaVersion','Μπαίνουν παίκτες με άλλη έκδοση Minecraft','Παρέα','FP'],
+['essentialsx','EssentialsX','/home, /spawn, /tpa και εκατοντάδες εντολές','Διαχείριση','P'],
+['luckperms','LuckPerms','Ranks και δικαιώματα για κάθε παίκτη','Διαχείριση','FGP'],
+['coreprotect','CoreProtect','Βλέπεις ποιος έσπασε τι και το γυρνάς πίσω','Διαχείριση','P'],
+['worldedit','WorldEdit','Χτίζεις τεράστια πράγματα σε δευτερόλεπτα','Διαχείριση','FGP'],
+['chunky','Chunky','Φορτώνει τον κόσμο από πριν για να μην κάνει lag','Διαχείριση','FGP'],
+['spark','spark','Βρίσκει τι προκαλεί το lag','Διαχείριση','FGP'],
+['sodium','Sodium','Πολύ περισσότερα FPS (μπαίνει στο δικό σου Minecraft)','Για το δικό σου Minecraft','F'],
+['iris','Iris','Shaders με Sodium (μπαίνει στο δικό σου Minecraft)','Για το δικό σου Minecraft','F'],
+['modmenu','Mod Menu','Λίστα και ρυθμίσεις των mods σου (στο δικό σου Minecraft)','Για το δικό σου Minecraft','F']
+].map(x=>({id:x[0],title:x[1],desc:x[2],cat:x[3],lo:x[4]}));
+const DEF=()=>({view:10,sim:10,difficulty:'normal',gamemode:'survival',maxp:20,pvp:true,cracked:false,whitelist:false,cmdblocks:false,hardcore:false,motd:'Ένας BlockNest server'});
 let S;try{S=JSON.parse(localStorage.getItem('blocknest'))}catch(e){}
 if(!S||!Array.isArray(S.servers))S={user:null,servers:[],cur:null};
-S.servers.forEach(s=>{s.status='offline'});
+S.servers.forEach(s=>{s.status='offline';s.props={...DEF(),...s.props};s.mods=(s.mods||[]).map(m=>typeof m==='string'?{id:m,title:m}:m)});
 const save=()=>{try{localStorage.setItem('blocknest',JSON.stringify(S))}catch(e){}};
 const srv=()=>S.servers.find(s=>s.id===S.cur);
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)};
@@ -112,18 +144,19 @@ const TABS=[['status','Κατάσταση'],['software','Λογισμικό'],['
 function route(){return (location.hash||'#home').slice(1)}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 function render(){let r=route();if(!S.user&&r!=='home'&&r!=='login')r='login';if(S.user&&(r==='home'||r==='login'))r='servers';if(TABS.some(t=>t[0]===r)&&!srv())r='servers';nav();const a=$('#app');
-if(r==='home')a.innerHTML=`<section class="hero"><div><h1>Ο δικός σου Minecraft server. Δωρεάν.</h1><p>Φτιάξε server σε ένα λεπτό, διάλεξε έκδοση και mods και παίξε με τους φίλους σου. Χωρίς κάρτα, χωρίς χρέωση.</p><div class="row"><a class="btn" href="#login" style="display:inline-flex;align-items:center;text-decoration:none;font-size:18px;min-height:52px">Ξεκίνα τώρα</a></div></div><div class="scene">${SCENE}</div></section><section class="feats">${[['Κάθε έκδοση','Από 1.8.9 μέχρι 1.21.11, Vanilla, Paper, Fabric ή Forge.'],['Plugins και mods','Εγκατάσταση με ένα κλικ, χωρίς αρχεία.'],['Κονσόλα live','Δες τι γίνεται στον server και γράψε εντολές.'],['Backups','Κράτα τον κόσμο σου ασφαλή και γύρνα πίσω όποτε θες.']].map(f=>`<div class="feat"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('')}</section>`;
+if(r==='home')a.innerHTML=`<section class="hero"><div><h1>Ο δικός σου Minecraft server. Δωρεάν.</h1><p>Φτιάξε server σε ένα λεπτό, διάλεξε έκδοση και mods και παίξε με τους φίλους σου. Χωρίς κάρτα, χωρίς χρέωση.</p><div class="row"><a class="btn" href="#login" style="display:inline-flex;align-items:center;text-decoration:none;font-size:18px;min-height:52px">Ξεκίνα τώρα</a></div></div><div class="scene">${SCENE}</div></section><section class="feats">${[['Κάθε έκδοση','Όλες οι εκδόσεις, από την 1.0 μέχρι την πιο καινούρια, με Vanilla, Paper, Fabric ή Forge.'],['Plugins και mods','Εγκατάσταση με ένα κλικ, χωρίς αρχεία.'],['Κονσόλα live','Δες τι γίνεται στον server και γράψε εντολές.'],['Backups','Κράτα τον κόσμο σου ασφαλή και γύρνα πίσω όποτε θες.']].map(f=>`<div class="feat"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('')}</section>`;
 else if(r==='login'){a.innerHTML=`<div class="wrap"><form class="box login" id="lf"><h2>Σύνδεση</h2><label>Όνομα χρήστη<input id="un" autocomplete="username" maxlength="16" required placeholder="π.χ. Steve"></label><button class="btn">Συνέχεια</button><p class="note">Demo: δεν χρειάζεται κωδικός και τίποτα δεν στέλνεται πουθενά.</p></form></div>`;$('#lf').onsubmit=e=>{e.preventDefault();const v=$('#un').value.trim();if(!v)return;S.user=v;save();go('servers')}}
-else if(r==='servers'){a.innerHTML=`<div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Οι servers μου</h2><button class="btn" id="new">+ Νέος server</button></div><div class="slist">${S.servers.length?S.servers.map(s=>`<button class="box srv" data-id="${esc(s.id)}"><b class="px" style="font-size:18px">${esc(s.name)}</b><span>${esc(s.addr)}</span><span class="note"><span class="dot"></span>Offline · ${esc(s.soft)} ${esc(s.ver)}</span></button>`).join(''):'<div class="box"><p>Δεν έχεις ακόμα server. Πάτα «Νέος server» για να φτιάξεις τον πρώτο σου.</p></div>'}</div></div>`;
-$('#new').onclick=()=>{const base=(S.user||'server').toLowerCase().replace(/[^a-z0-9]/g,'')||'server';const id=Date.now().toString(36);const n=S.servers.length?base+(S.servers.length+1):base;S.servers.push({id,name:n,addr:n+'.blocknest.me',soft:'Paper',ver:'1.21.11',status:'offline',props:DEF(),mods:[],wl:[],ops:[S.user],backups:[],log:[]});S.cur=id;save();toast('Ο server φτιάχτηκε!');go('status')};
+else if(r==='servers'){a.innerHTML=`<div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Οι servers μου</h2><button class="btn" id="new">+ Νέος server</button></div><div class="slist">${S.servers.length?S.servers.map(s=>`<button class="box srv" data-id="${esc(s.id)}"><b class="px" style="font-size:14px">${esc(s.name)}</b><span>${esc(s.addr)}</span><span class="note"><span class="dot"></span>Offline · ${esc(s.soft)} ${esc(s.ver)}</span></button>`).join(''):'<div class="box"><p>Δεν έχεις ακόμα server. Πάτα «Νέος server» για να φτιάξεις τον πρώτο σου.</p></div>'}</div></div>`;
+$('#new').onclick=()=>{const base=(S.user||'server').toLowerCase().replace(/[^a-z0-9]/g,'')||'server';const id=Date.now().toString(36);const n=S.servers.length?base+(S.servers.length+1):base;S.servers.push({id,name:n,addr:n+'.blocknest.me',soft:'Paper',ver:VERS[0],status:'offline',props:DEF(),mods:[],wl:[],ops:[S.user],backups:[],log:[]});S.cur=id;save();toast('Ο server φτιάχτηκε!');go('status')};
 a.querySelectorAll('.srv').forEach(b=>b.onclick=()=>{S.cur=b.dataset.id;save();go('status')})}
 else panel(r)}
 function panel(r){const s=srv();const a=$('#app');a.innerHTML=`<div class="wrap panel"><nav class="side">${TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===r?'act':''}">${t[1]}</a>`).join('')}</nav><section id="pc"></section></div>`;const c=$('#pc');
-if(r==='status'){c.innerHTML=`<div class="box status"><div class="addr"><span>${esc(s.addr)}</span><button class="btn g" id="cp">Αντιγραφή</button></div><div class="note">Έκδοση ${esc(s.soft)} ${esc(s.ver)} · Port 25565</div><div id="st"></div><div class="meta"><div><span class="note">Παίκτες</span><b id="pl">0/${esc(s.props.maxp)}</b></div><div><span class="note">Λογισμικό</span><b>${esc(s.soft)}</b></div><div><span class="note">Mods / plugins</span><b>${s.mods.length}</b></div><div><span class="note">Backups</span><b>${s.backups.length}</b></div></div></div>`;
+if(r==='status'){c.innerHTML=`<div class="box status"><div class="addr"><span>${esc(s.addr)}</span><button class="btn g" id="cp">Αντιγραφή</button></div><div class="note">Έκδοση ${esc(s.soft)} ${esc(s.ver)} · Port 25565</div><div id="st"></div><div class="meta"><div><span class="note">Render distance</span><b>${esc(s.props.view)} chunks</b></div><div><span class="note">Παίκτες</span><b id="pl">0/${esc(s.props.maxp)}</b></div><div><span class="note">Λογισμικό</span><b>${esc(s.soft)}</b></div><div><span class="note">Mods / plugins</span><b>${s.mods.length}</b></div><div><span class="note">Backups</span><b>${s.backups.length}</b></div></div></div>`;
 $('#cp').onclick=()=>{try{navigator.clipboard.writeText(s.addr).then(()=>toast('Η διεύθυνση αντιγράφηκε'),()=>toast(s.addr))}catch(e){toast(s.addr)}};paintStatus()}
-else if(r==='software'){c.innerHTML=`<div class="box"><h2 style="margin-bottom:14px">Λογισμικό</h2><div class="soft">${Object.keys(SOFT).map(k=>`<button data-k="${k}" class="${s.soft===k?'act':''}"><b>${k}</b><br><span class="note">${SOFT[k]}</span></button>`).join('')}</div><label style="margin-top:18px">Έκδοση<select id="ver">${VERS.map(v=>`<option ${v===s.ver?'selected':''}>${v}</option>`).join('')}</select></label><p class="note">Η αλλαγή ισχύει την επόμενη φορά που θα ανοίξει ο server.</p></div>`;
+else if(r==='software'){c.innerHTML=`<div class="box"><h2 style="margin-bottom:14px">Λογισμικό</h2><div class="soft">${Object.keys(SOFT).map(k=>`<button data-k="${k}" class="${s.soft===k?'act':''}"><b>${k}</b><br><span class="note">${SOFT[k]}</span></button>`).join('')}</div><label style="margin-top:18px">Έκδοση (${VERS.length} εκδόσεις, από ${esc(VERS[VERS.length-1])} μέχρι ${esc(VERS[0])})<select id="ver">${opts(VERS,s.ver)}${SNAP.length?`<optgroup label="Snapshots">${SNAP.map(v=>`<option ${v===s.ver?'selected':''}>${esc(v)}</option>`).join('')}</optgroup>`:''}${![...VERS,...SNAP].includes(s.ver)?`<option selected>${esc(s.ver)}</option>`:''}</select></label><p class="note">Η αλλαγή ισχύει την επόμενη φορά που θα ανοίξει ο server.</p></div>`;
 c.querySelectorAll('.soft button').forEach(b=>b.onclick=()=>{if(s.soft!==b.dataset.k){s.soft=b.dataset.k;s.mods=[];save();toast('Λογισμικό: '+s.soft);render()}});$('#ver').onchange=e=>{s.ver=e.target.value;save();toast('Έκδοση '+s.ver)}}
-else if(r==='options'){const p=s.props;c.innerHTML=`<div class="box"><h2 style="margin-bottom:14px">Ρυθμίσεις</h2><div class="grid2"><label>Όνομα server<input id="o_name" value="${esc(s.name)}" maxlength="20"></label><label>Μήνυμα (MOTD)<input id="o_motd" value="${esc(p.motd)}" maxlength="60"></label><label>Δυσκολία<select id="o_difficulty">${['peaceful','easy','normal','hard'].map(v=>`<option ${p.difficulty===v?'selected':''}>${v}</option>`).join('')}</select></label><label>Gamemode<select id="o_gamemode">${['survival','creative','adventure','spectator'].map(v=>`<option ${p.gamemode===v?'selected':''}>${v}</option>`).join('')}</select></label><label>Μέγιστοι παίκτες<input id="o_maxp" type="number" min="1" max="100" value="${esc(p.maxp)}"></label></div><div class="list">${[['pvp','PvP'],['cracked','Cracked (χωρίς premium λογαριασμό)'],['whitelist','Whitelist'],['cmdblocks','Command blocks'],['hardcore','Hardcore']].map(t=>`<label class="tog">${t[1]}<input type="checkbox" data-t="${t[0]}" ${p[t[0]]?'checked':''}></label>`).join('')}</div></div>`;
+else if(r==='options'){const p=s.props;c.innerHTML=`<div class="box"><h2 style="margin-bottom:14px">Ρυθμίσεις</h2><div class="grid2"><label>Όνομα server<input id="o_name" value="${esc(s.name)}" maxlength="20"></label><label>Μήνυμα (MOTD)<input id="o_motd" value="${esc(p.motd)}" maxlength="60"></label><label>Δυσκολία<select id="o_difficulty">${['peaceful','easy','normal','hard'].map(v=>`<option ${p.difficulty===v?'selected':''}>${v}</option>`).join('')}</select></label><label>Gamemode<select id="o_gamemode">${['survival','creative','adventure','spectator'].map(v=>`<option ${p.gamemode===v?'selected':''}>${v}</option>`).join('')}</select></label><label>Μέγιστοι παίκτες<input id="o_maxp" type="number" min="1" max="100" value="${esc(p.maxp)}"></label></div><div class="list">${[['pvp','PvP'],['cracked','Cracked (χωρίς premium λογαριασμό)'],['whitelist','Whitelist'],['cmdblocks','Command blocks'],['hardcore','Hardcore']].map(t=>`<label class="tog">${t[1]}<input type="checkbox" data-t="${t[0]}" ${p[t[0]]?'checked':''}></label>`).join('')}</div><div class="grid2" style="margin-top:18px">${[['view','Render distance (view-distance)'],['sim','Simulation distance']].map(t=>`<label>${t[1]}<span class="rng"><input type="range" min="2" max="32" data-r="${t[0]}" value="${esc(p[t[0]])}"><b id="v_${t[0]}">${esc(p[t[0]])}</b> chunks</span></label>`).join('')}</div><p class="note">Πάνω από 12 chunks ο server θέλει περισσότερη μνήμη και μπορεί να κάνει lag.</p></div>`;
+c.querySelectorAll('[data-r]').forEach(i=>{i.oninput=()=>{$('#v_'+i.dataset.r).textContent=i.value};i.onchange=()=>{p[i.dataset.r]=+i.value;save();toast((i.dataset.r==='view'?'Render':'Simulation')+' distance: '+i.value+' chunks')}});
 c.querySelectorAll('[data-t]').forEach(i=>i.onchange=()=>{p[i.dataset.t]=i.checked;save();toast('Αποθηκεύτηκε')});
 ['difficulty','gamemode','maxp','motd'].forEach(k=>$('#o_'+k).onchange=e=>{p[k]=k==='maxp'?Math.max(1,Math.min(100,+e.target.value||20)):e.target.value;save();toast('Αποθηκεύτηκε')});
 $('#o_name').onchange=e=>{const v=e.target.value.toLowerCase().replace(/[^a-z0-9]/g,'');if(!v)return;s.name=v;s.addr=v+'.blocknest.me';save();toast('Νέα διεύθυνση: '+s.addr)}}
@@ -133,9 +166,34 @@ else if(r==='players'){const L=(k,t)=>`<div class="box"><h3 style="margin-bottom
 c.innerHTML=`<div class="grid2">${L('ops','Operators (admin)')}${L('wl','Whitelist')}</div>`;
 c.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const k=f.dataset.f;if(!s[k].includes(v))s[k].push(v);save();render()});
 c.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{s[b.dataset.k].splice(+b.dataset.i,1);save();render()})}
-else if(r==='mods'){const kind=s.soft==='Paper'?'plugin':(s.soft==='Vanilla'?null:'mod');c.innerHTML=`<div class="box"><h2 style="margin-bottom:6px">${kind==='plugin'?'Plugins':'Mods'}</h2>${kind?`<p class="note">Για ${esc(s.soft)} ${esc(s.ver)}</p><input id="ms" placeholder="Αναζήτηση" style="margin:10px 0"><div class="list" id="ml"></div>`:'<p>Το Vanilla δεν υποστηρίζει plugins ή mods. Άλλαξε σε Paper, Fabric ή Forge από το «Λογισμικό».</p>'}</div>`;
-if(kind){const draw=()=>{const q=$('#ms').value.toLowerCase();$('#ml').innerHTML=CAT[kind].filter(m=>m[0].toLowerCase().includes(q)).map(m=>{const has=s.mods.includes(m[0]);return `<div class="item"><span><b>${esc(m[0])}</b><br><span class="note">${esc(m[1])}</span></span><button class="btn ${has?'r':''}" data-m="${esc(m[0])}">${has?'Απεγκατάσταση':'Εγκατάσταση'}</button></div>`}).join('')||'<p class="note">Δεν βρέθηκε τίποτα.</p>';
-$('#ml').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m,i=s.mods.indexOf(m);if(i<0){s.mods.push(m);toast(m+' εγκαταστάθηκε')}else{s.mods.splice(i,1);toast(m+' αφαιρέθηκε')}save();draw()})};$('#ms').oninput=draw;draw()}}
+else if(r==='mods'){const L={Paper:[['paper','spigot','bukkit'],'plugin'],Fabric:[['fabric'],'mod'],Forge:[['forge'],'mod']}[s.soft];const word=s.soft==='Paper'?'Plugins':'Mods';
+c.innerHTML=`<div class="box"><h2 style="margin-bottom:6px">${word}</h2>${L?`<p class="note">Όλα τα ${word.toLowerCase()} του Modrinth για ${esc(s.soft)} ${esc(s.ver)}</p><div class="row" style="margin:12px 0"><button class="btn" id="tb0">Προτεινόμενα</button><button class="btn g" id="tb1">Αναζήτηση</button><button class="btn g" id="tb2">Εγκατεστημένα (<span id="mc">${s.mods.length}</span>)</button></div><div id="mv"></div>`:'<p>Το Vanilla δεν υποστηρίζει plugins ή mods. Άλλαξε σε Paper, Fabric ή Forge από το «Λογισμικό».</p>'}</div>`;
+if(!L)return;
+let q='',off=0,total=0,res=[],tab=0,fb=false;const lk={Paper:'P',Fabric:'F',Forge:'G'}[s.soft];const mine=PICKS.filter(m=>m.lo.includes(lk));
+try{fetch('https://api.modrinth.com/v2/projects?ids='+encodeURIComponent(JSON.stringify(mine.map(m=>m.id)))).then(x=>x.json()).then(a=>{a.forEach(pr=>{const m=mine.find(k=>k.id===pr.slug);if(m){m.icon=pr.icon_url;m.dl=pr.downloads}});if(tab===0)draw()}).catch(()=>{})}catch(e){}
+const has=id=>s.mods.some(m=>m.id===id);
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
+const card=m=>`<div class="item"><span class="mi">${m.icon?`<img src="${esc(m.icon)}" alt="" width="40" height="40">`:'<span class="ph"></span>'}<span><b>${esc(m.title)}</b><span class="src">Modrinth</span><br><span class="note">${esc(m.desc||'')}</span>${m.dl!=null?`<br><span class="note">${fmt(m.dl)} λήψεις</span>`:''}</span></span><span class="row"><button class="btn g" data-get="${esc(m.id)}">Λήψη</button><button class="btn ${has(m.id)?'r':''}" data-m="${esc(m.id)}">${has(m.id)?'Απεγκατάσταση':'Εγκατάσταση'}</button></span></div>`;
+const find=id=>res.find(m=>m.id===id)||mine.find(m=>m.id===id)||s.mods.find(m=>m.id===id);
+const fileUrl=async m=>{const lo=encodeURIComponent(JSON.stringify(L[0])),gv=encodeURIComponent(JSON.stringify([s.ver]));const v=await (await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(m.id)}/version?loaders=${lo}&game_versions=${gv}`)).json();if(!v.length)return null;const f=v[0].files.find(x=>x.primary)||v[0].files[0];return f&&f.url};
+const dl=async m=>{try{const u=await fileUrl(m);if(!u){toast(m.title+': δεν υπάρχει ακόμα έκδοση για '+s.ver);return}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();toast('Λήψη: '+m.title)}catch(e){toast('Η λήψη δουλεύει στο δημόσιο site')}};
+function draw(){const v=$('#mv');$('#tb0').className='btn'+(tab===0?'':' g');$('#tb1').className='btn'+(tab===1?'':' g');$('#tb2').className='btn'+(tab===2?'':' g');$('#mc').textContent=s.mods.length;
+if(tab===1)v.innerHTML=`<form class="row" id="sf"><input id="ms" placeholder="Ψάξε π.χ. sodium, waystones, voice chat" value="${esc(q)}"><button class="btn">Αναζήτηση</button></form><p class="note" id="mst">Φόρτωση…</p><div class="list" id="ml">${res.map(card).join('')}</div>${res.length&&res.length<total&&!fb?'<button class="btn g" id="more" style="margin-top:12px;width:100%">Περισσότερα από Modrinth</button>':''}<a class="btn cf" target="_blank" rel="noopener" href="https://www.curseforge.com/minecraft/search?class=${L[1]==='plugin'?'bukkit-plugins':'mc-mods'}&gameVersion=${encodeURIComponent(s.ver)}&search=${encodeURIComponent(q)}">Ψάξε${q?' «'+esc(q)+'»':''} και στο CurseForge ↗</a>`;
+else if(tab===0){const cats=[...new Set(mine.map(m=>m.cat))];v.innerHTML=`<p class="note">Τα mods που διάλεξε το BlockNest για ${esc(s.soft)}. Η λήψη γίνεται από την επίσημη σελίδα τους στο Modrinth.</p><button class="btn" id="insall">Εγκατάσταση όλων για τον server</button>${cats.map(k=>`<h3 style="margin:22px 0 4px">${esc(k)}</h3><div class="list">${mine.filter(m=>m.cat===k).map(card).join('')}</div>`).join('')}`}
+else v.innerHTML=s.mods.length?`<button class="btn" id="all">Λήψη όλων (${s.mods.length})</button><div class="list">${s.mods.map(card).join('')}</div>`:'<p class="note">Δεν έχεις εγκαταστήσει τίποτα ακόμα.</p>';
+v.querySelectorAll('img').forEach(i=>i.onerror=()=>i.replaceWith(Object.assign(document.createElement('span'),{className:'ph'})));
+const st=$('#mst');if(st)st.textContent=fb?'Εδώ δεν φτάνει το Modrinth, οπότε δείχνω τα βασικά. Στο δημόσιο site φαίνονται όλα.':(total.toLocaleString('el-GR')+' αποτελέσματα');
+const sf=$('#sf');if(sf)sf.onsubmit=e=>{e.preventDefault();q=$('#ms').value.trim();search(false)};
+const mo=$('#more');if(mo)mo.onclick=()=>search(true);
+const ia=$('#insall');if(ia)ia.onclick=()=>{mine.filter(m=>m.cat!=='Για το δικό σου Minecraft'&&!has(m.id)).forEach(m=>s.mods.push({id:m.id,title:m.title,desc:m.desc,icon:m.icon}));save();toast('Εγκαταστάθηκαν όλα τα προτεινόμενα');draw()};const al=$('#all');if(al)al.onclick=()=>{s.mods.forEach((m,i)=>setTimeout(()=>dl(m),i*900))};
+v.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.m);if(!m)return;if(has(m.id)){s.mods=s.mods.filter(x=>x.id!==m.id);toast(m.title+' αφαιρέθηκε')}else{s.mods.push({id:m.id,title:m.title,desc:m.desc,icon:m.icon});toast(m.title+' εγκαταστάθηκε')}save();draw()});
+v.querySelectorAll('[data-get]').forEach(b=>b.onclick=()=>{const m=find(b.dataset.get);if(m)dl(m)})}
+async function search(more){if(!more){off=0;res=[]}const st=$('#mst');if(st)st.textContent='Φόρτωση…';
+try{const f=JSON.stringify([L[0].map(x=>'categories:'+x),['versions:'+s.ver],['project_type:'+L[1]]]);const j=await (await fetch(`https://api.modrinth.com/v2/search?limit=20&offset=${off}&index=${q?'relevance':'downloads'}&query=${encodeURIComponent(q)}&facets=${encodeURIComponent(f)}`)).json();
+res=res.concat(j.hits.map(x=>({id:x.project_id,title:x.title,desc:x.description,icon:x.icon_url,dl:x.downloads})));off+=20;total=j.total_hits;fb=false}
+catch(e){fb=true;res=CAT[L[1]].filter(m=>m[0].toLowerCase().includes(q.toLowerCase())).map(m=>({id:m[0],title:m[0],desc:m[1]}));total=res.length}
+if(tab===1)draw()}
+$('#tb0').onclick=()=>{tab=0;draw()};$('#tb1').onclick=()=>{tab=1;draw()};$('#tb2').onclick=()=>{tab=2;draw()};draw();search(false)}
 else if(r==='backups'){c.innerHTML=`<div class="box"><div class="row" style="justify-content:space-between"><h2>Backups</h2><button class="btn" id="bk">Δημιουργία backup</button></div><div class="list">${s.backups.length?s.backups.slice().reverse().map(b=>`<div class="item"><span><b>${esc(b.name)}</b><br><span class="note">${esc(b.when)} · ${esc(b.size)} MB</span></span><span class="row"><button class="btn g" data-r="${esc(b.id)}">Επαναφορά</button><button class="btn r" data-d="${esc(b.id)}">Διαγραφή</button></span></div>`).join(''):'<p class="note">Δεν υπάρχουν backups ακόμα.</p>'}</div></div>`;
 $('#bk').onclick=()=>{const d=new Date();s.backups.push({id:d.getTime().toString(36),name:'Backup '+(s.backups.length+1),when:d.toLocaleString('el-GR'),size:(20+Math.random()*80).toFixed(1)});save();toast('Το backup έγινε');render()};
 c.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(s.status!=='offline'){toast('Κλείσε πρώτα τον server');return}toast('Ο κόσμος επανήλθε');log(s,'World restored from backup')});
@@ -151,7 +209,7 @@ el.innerHTML=x;const g=$('#go');if(g)g.onclick=()=>start(s);const p=$('#stop');i
 function set(s,st){s.status=st;if(S.cur===s.id&&route()==='status')paintStatus()}
 function start(s){S.servers.forEach(o=>{if(o!==s&&o.status!=='offline'){o.status='offline'}});clearInterval(timer);s.log=[];tk={pos:3+Math.floor(Math.random()*8)};tk.max=tk.pos;set(s,'queue');log(s,'Σε αναμονή στην ουρά…');
 timer=setInterval(()=>{if(s.status==='queue'){tk.pos--;if(tk.pos<=0){tk.prog=0;set(s,'loading');log(s,'Κατέβασμα '+s.soft+' '+s.ver+'…')}else set(s,'queue')}
-else if(s.status==='loading'){tk.prog+=34;if(tk.prog>=100){tk.prog=0;set(s,'starting');['Starting minecraft server version '+s.ver,'Loading properties','Default game type: '+s.props.gamemode.toUpperCase(),...s.mods.map(m=>'Loading '+m),'Preparing level "world"'].forEach(t=>log(s,'[Server thread/INFO]: '+t))}else set(s,'loading')}
+else if(s.status==='loading'){tk.prog+=34;if(tk.prog>=100){tk.prog=0;set(s,'starting');['Starting minecraft server version '+s.ver,'Loading properties','Default game type: '+s.props.gamemode.toUpperCase(),'View distance: '+s.props.view+' chunks, simulation distance: '+s.props.sim,...s.mods.map(m=>'Loading '+m.title),'Preparing level "world"'].forEach(t=>log(s,'[Server thread/INFO]: '+t))}else set(s,'loading')}
 else if(s.status==='starting'){tk.prog+=25;log(s,'[Server thread/INFO]: Preparing spawn area: '+Math.min(100,tk.prog)+'%');if(tk.prog>=100){tk.left=360;log(s,'[Server thread/INFO]: Done! For help, type "help"');set(s,'online');toast(s.addr+' είναι online!')}else set(s,'starting')}
 else if(s.status==='online'){tk.left--;if(tk.left<=0){log(s,'Κανείς δεν μπήκε, ο server κλείνει');stop(s)}else if(route()==='status'&&S.cur===s.id){const b=$('#st b');if(b)b.textContent=Math.floor(tk.left/60)+':'+String(tk.left%60).padStart(2,'0')}}},1000)}
 function stop(s){clearInterval(timer);if(s.status==='queue'){set(s,'offline');log(s,'Ακυρώθηκε');return}set(s,'stopping');log(s,'[Server thread/INFO]: Stopping server');log(s,'[Server thread/INFO]: Saving worlds');setTimeout(()=>{set(s,'offline');log(s,'Ο server έκλεισε')},2000)}
